@@ -116,11 +116,19 @@ def current_status(order_id: int) -> StatusEvent:
         return StatusEvent(order_id=order.id, status=order.status, delivery_minutes=order.delivery_minutes)
 
 
-# TODO Milestone 7: GET /orders/{order_id}/events   live status with Server-Sent Events
-#   @router.get("/{order_id}/events", response_class=EventSourceResponse)
-#   async def order_events(order: OwnedOrder) -> AsyncIterable[ServerSentEvent]:
-#   Loop until time.monotonic() passes events_max_seconds:
-#     1. event = current_status(order.id)
-#     2. Different from the last one? yield ServerSentEvent(data=event, event="status")
-#     3. event.status in FINAL_STATUSES? return   (the stream ends)
-#     4. await asyncio.sleep(<the poll_seconds setting>)
+@router.get("/{order_id}/events", response_class=EventSourceResponse)
+async def order_events(order: OwnedOrder) -> AsyncIterable[ServerSentEvent]:
+    """Watch one order until it stops.  Never re-send the same status twice."""
+    settings = get_settings()
+    last = None
+    deadline = time.monotonic() + settings.events_max_seconds
+    while True:
+        event = current_status(order.id)
+        if event != last:
+            yield ServerSentEvent(data=event.model_dump(), event="status")
+            last = event
+        if event.status in FINAL_STATUSES:
+            return
+        if time.monotonic() >= deadline:
+            return
+        await asyncio.sleep(settings.poll_seconds)
