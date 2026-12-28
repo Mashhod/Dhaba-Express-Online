@@ -53,8 +53,10 @@ async def dhaba_error_handler(request: Request, exc: DhabaError) -> JSONResponse
     return JSONResponse(status_code=exc.status_code, content={"detail": exc.message})
 
 
-# TODO Milestone 1: GET /health returns {"status": "ok", "app": <the app_name setting>}
-#   Take settings: SettingsDep as a parameter. Give the route tags=["health"].
+# Milestone 1: health endpoint
+@app.get("/health", tags=["health"])
+def health(settings: SettingsDep) -> dict:
+    return {"status": "ok", "app": settings.app_name}
 
 
 # READY: the routers. Each file in app/routers adds its own paths.

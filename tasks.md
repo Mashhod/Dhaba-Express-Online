@@ -2,13 +2,13 @@
 
 ## Milestone 1: Setup (test_1_setup.py)
 
-- [ ] Implement Settings in config.py (all fields with validation)
-- [ ] Implement init_db() in database.py (create tables, seed menu, log)
-- [ ] Implement get_session() generator in database.py
-- [ ] Implement middleware in main.py (X-Process-Time header, logging)
-- [ ] Implement dhaba_error_handler in main.py
-- [ ] Implement GET /health endpoint in main.py
-- [ ] Verify: `uv run pytest tests/test_1_setup.py -x`
+- [x] Implement Settings in config.py (all fields with validation)
+- [x] Implement init_db() in database.py (create tables, seed menu, log)
+- [x] Implement get_session() generator in database.py
+- [x] Implement middleware in main.py (X-Process-Time header, logging)
+- [x] Implement dhaba_error_handler in main.py
+- [x] Implement GET /health endpoint in main.py
+- [x] Verify: `uv run pytest tests/test_1_setup.py -x`
 
 ## Milestone 2: Schemas (test_2_schemas.py)
 
