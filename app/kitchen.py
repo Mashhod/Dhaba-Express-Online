@@ -57,20 +57,27 @@ async def cook_dish(order_id: int) -> None:
 
 async def process_order(order_id: int, total: int, stoves: asyncio.Semaphore, minutes: int) -> None:
     """paying -> paid -> cooking -> delivered.  Payment failed: failed, and stop (this order only)."""
-    # TODO Milestone 6:
-    # 1. await take_payment(order_id, total). PaymentFailed? set_status(order_id, "failed") and return.
-    #    Catch it HERE: an error that leaves this function cancels every other order in the TaskGroup.
-    # 2. set_status(order_id, "paid")
-    # 3. async with stoves:  set "cooking", then await cook_dish(order_id)
-    # 4. set_status(order_id, "delivered", minutes=minutes)
-    raise NotImplementedError("Milestone 6")
+    try:
+        await take_payment(order_id, total)
+    except PaymentFailed:
+        log.warning("Order %d: payment failed, so it is marked failed.", order_id)
+        set_status(order_id, "failed")
+        return
+    set_status(order_id, "paid")
+    async with stoves:
+        set_status(order_id, "cooking")
+        await cook_dish(order_id)
+    set_status(order_id, "delivered", minutes=minutes)
+    log.info("Order %d: delivered in %d minutes.", order_id, minutes)
 
 
 async def process_all(claimed: list[tuple[int, int]], client: httpx2.AsyncClient) -> None:
     """Runs as a background task: all claimed orders together, in one TaskGroup."""
-    # TODO Milestone 6:
-    # 1. minutes = await delivery_minutes(client)      (once, for all orders)
-    # 2. stoves = asyncio.Semaphore(<the stoves setting>)
-    # 3. async with asyncio.TaskGroup() as tg: one tg.create_task(process_order(...)) per order
-    # 4. log one INFO line when all are finished
-    raise NotImplementedError("Milestone 6")
+    settings = get_settings()
+    minutes = await delivery_minutes(client)
+    stoves = asyncio.Semaphore(settings.stoves)
+    log.info("Kitchen: cooking %d order(s) with %d stove(s).", len(claimed), settings.stoves)
+    async with asyncio.TaskGroup() as group:
+        for order_id, total in claimed:
+            group.create_task(process_order(order_id, total, stoves, minutes))
+    log.info("Kitchen: all %d order(s) finished.", len(claimed))

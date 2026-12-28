@@ -47,22 +47,22 @@
 
 ## Milestone 5: Orders (test_5_orders.py)
 
-- [ ] Implement get_owned_order dependency in routers/orders.py
-- [ ] Implement POST /orders in routers/orders.py
-- [ ] Implement GET /orders in routers/orders.py (filters, pagination, newest first)
-- [ ] Implement GET /orders/{order_id} in routers/orders.py
-- [ ] Implement POST /orders/{order_id}/cancel in routers/orders.py
-- [ ] Verify: `uv run pytest tests/test_5_orders.py -x`
+- [x] Implement get_owned_order dependency in routers/orders.py
+- [x] Implement POST /orders in routers/orders.py
+- [x] Implement GET /orders in routers/orders.py (filters, pagination, newest first)
+- [x] Implement GET /orders/{order_id} in routers/orders.py
+- [x] Implement POST /orders/{order_id}/cancel in routers/orders.py
+- [x] Verify: `uv run pytest tests/test_5_orders.py -x`
 
 ## Milestone 6: Kitchen (test_6_kitchen.py)
 
-- [ ] Implement weather_client in services.py
-- [ ] Implement delivery_minutes in services.py
-- [ ] Implement take_payment in services.py (with @retry)
-- [ ] Implement process_order in kitchen.py
-- [ ] Implement process_all in kitchen.py
-- [ ] Implement POST /kitchen/cook in routers/kitchen.py
-- [ ] Verify: `uv run pytest tests/test_6_kitchen.py -x`
+- [x] Implement weather_client in services.py
+- [x] Implement delivery_minutes in services.py
+- [x] Implement take_payment in services.py (with @retry)
+- [x] Implement process_order in kitchen.py
+- [x] Implement process_all in kitchen.py
+- [x] Implement POST /kitchen/cook in routers/kitchen.py
+- [x] Verify: `uv run pytest tests/test_6_kitchen.py -x`
 
 ## Milestone 7: Live & Reports (test_7_live.py)
 
