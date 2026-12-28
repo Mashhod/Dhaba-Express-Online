@@ -34,16 +34,16 @@
 
 ## Milestone 4: Auth (test_4_auth.py)
 
-- [ ] Implement hash_password, verify_password in security.py
-- [ ] Implement authenticate in security.py (timing-safe)
-- [ ] Implement create_access_token in security.py
-- [ ] Implement get_current_user in security.py
-- [ ] Implement require_staff in security.py
-- [ ] Implement ensure_staff_account in security.py
-- [ ] Implement POST /auth/register in routers/auth.py
-- [ ] Implement POST /auth/token in routers/auth.py
-- [ ] Implement GET /auth/me in routers/auth.py
-- [ ] Verify: `uv run pytest tests/test_4_auth.py -x`
+- [x] Implement hash_password, verify_password in security.py
+- [x] Implement authenticate in security.py (timing-safe)
+- [x] Implement create_access_token in security.py
+- [x] Implement get_current_user in security.py
+- [x] Implement require_staff in security.py
+- [x] Implement ensure_staff_account in security.py
+- [x] Implement POST /auth/register in routers/auth.py
+- [x] Implement POST /auth/token in routers/auth.py
+- [x] Implement GET /auth/me in routers/auth.py
+- [x] Verify: `uv run pytest tests/test_4_auth.py -x`
 
 ## Milestone 5: Orders (test_5_orders.py)
 
