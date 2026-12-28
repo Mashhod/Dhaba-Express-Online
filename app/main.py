@@ -15,7 +15,7 @@ from fastapi.staticfiles import StaticFiles
 
 from app.config import SettingsDep
 from app.database import init_db
-from app.errors import DhabaError
+from app.errors import DhabaError, UsernameTaken
 from app.logs import setup_logging
 from app.routers import auth, kitchen, menu, orders, reports
 from app.security import ensure_staff_account
