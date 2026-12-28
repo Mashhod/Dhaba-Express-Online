@@ -12,19 +12,19 @@
 
 ## Milestone 2: Schemas (test_2_schemas.py)
 
-- [ ] Implement UserCreate (username pattern, password length, before validator)
-- [ ] Implement UserPublic (id, username, role, from_attributes)
-- [ ] Implement Token (access_token, token_type default "bearer")
-- [ ] Implement DishPublic (id, name, price, spicy, from_attributes)
-- [ ] Implement MenuFilter (max_price, spicy, search, extra="forbid")
-- [ ] Implement OrderItemIn (dish_id >=1, quantity 1-20 default 1)
-- [ ] Implement OrderCreate (items 1-10, address 10-200, note <=200, duplicate dish check)
-- [ ] Implement OrderItemPublic (dish_id, dish_name, quantity, unit_price, line_total)
-- [ ] Implement OrderPublic (all fields + computed item_count)
-- [ ] Implement StatusEvent (order_id, status, delivery_minutes)
-- [ ] Implement CookStarted (waiting)
-- [ ] Implement SalesReport (orders, by_status, revenue, best_seller)
-- [ ] Verify: `uv run pytest tests/test_2_schemas.py -x`
+- [x] Implement UserCreate (username pattern, password length, before validator)
+- [x] Implement UserPublic (id, username, role, from_attributes)
+- [x] Implement Token (access_token, token_type default "bearer")
+- [x] Implement DishPublic (id, name, price, spicy, from_attributes)
+- [x] Implement MenuFilter (max_price, spicy, search, extra="forbid")
+- [x] Implement OrderItemIn (dish_id >=1, quantity 1-20 default 1)
+- [x] Implement OrderCreate (items 1-10, address 10-200, note <=200, duplicate dish check)
+- [x] Implement OrderItemPublic (dish_id, dish_name, quantity, unit_price, line_total)
+- [x] Implement OrderPublic (all fields + computed item_count)
+- [x] Implement StatusEvent (order_id, status, delivery_minutes)
+- [x] Implement CookStarted (waiting)
+- [x] Implement SalesReport (orders, by_status, revenue, best_seller)
+- [x] Verify: `uv run pytest tests/test_2_schemas.py -x`
 
 ## Milestone 3: Menu (test_3_menu.py)
 
