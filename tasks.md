@@ -28,9 +28,9 @@
 
 ## Milestone 3: Menu (test_3_menu.py)
 
-- [ ] Implement GET /menu in routers/menu.py (filters, available only, sorted by name)
-- [ ] Implement GET /menu/{dish_id} in routers/menu.py (404 if missing/sold out)
-- [ ] Verify: `uv run pytest tests/test_3_menu.py -x`
+- [x] Implement GET /menu in routers/menu.py (filters, available only, sorted by name)
+- [x] Implement GET /menu/{dish_id} in routers/menu.py (404 if missing/sold out)
+- [x] Verify: `uv run pytest tests/test_3_menu.py -x`
 
 ## Milestone 4: Auth (test_4_auth.py)
 
