@@ -66,17 +66,17 @@
 
 ## Milestone 7: Live & Reports (test_7_live.py)
 
-- [ ] Implement current_status (ready) — verify it works
-- [ ] Implement GET /orders/{id}/events SSE in routers/orders.py
-- [ ] Implement GET /reports/sales in routers/reports.py
-- [ ] Verify: `uv run pytest tests/test_7_live.py -x`
+- [x] Implement current_status (ready) — verify it works
+- [x] Implement GET /orders/{id}/events SSE in routers/orders.py
+- [x] Implement GET /reports/sales in routers/reports.py
+- [x] Verify: `uv run pytest tests/test_7_live.py -x`
 
 ## Final Verification
 
-- [ ] Run full suite: `uv run pytest`
-- [ ] All 67 tests pass
-- [ ] Manual smoke test: register, order, staff cook, watch live status
-- [ ] No test files modified
+- [x] Run full suite: `uv run pytest`
+- [x] All 67 tests pass
+- [x] Manual smoke test: register, order, staff cook, watch live status
+- [x] No test files modified
 
 ## Frontend UI Polish (post-backend)
 
